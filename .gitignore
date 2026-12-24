@@ -24,9 +24,18 @@ misc.xml
 deploymentTargetDropDown.xml
 render.experimental.xml
 
-# Keystore files
+# Keystore files and credentials
 *.jks
 *.keystore
+*.p12
+*.pem
+*.key
+keystore.properties
+keystore/
+.DS_Store
+.arena/
+__pycache__/
+*.pyc
 
 # Google Services (e.g. APIs or Firebase)
 google-services.json

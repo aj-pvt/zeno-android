@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zeno</string>
+    <string name="mic_off">MIC / OFF</string>
+    <string name="mic_on">MIC / LIVE</string>
+    <string name="mic_stopping">MIC / STOPPING</string>
+    <string name="mic_levels">MIC / L %.2f  M %.2f  H %.2f</string>
+    <string name="mic_start">Enable mic</string>
+    <string name="mic_stop">Stop mic</string>
+    <string name="mic_denied">Microphone permission was not granted. No audio is captured.</string>
+    <string name="haptics_on">Haptics on</string>
+    <string name="haptics_off">Haptics off</string>
+    <string name="render_idle">RENDER / IDLE</string>
+    <string name="render_active">RENDER / %.1f ms</string>
+    <string name="eyebrow">ZENO / FIELD STUDY 01</string>
+    <string name="header_status">LOCAL / 01</string>
+    <string name="title">The Null Organism</string>
+    <string name="subtitle">An unfamiliar intelligence. A continuous anatomy.</string>
+    <string name="stage_label">01 / VOID + MEMBRANE</string>
+    <string name="stage_hint">TAP TO FOLD / WAKE</string>
+    <string name="state_ready">READY</string>
+    <string name="ready_description">A stable aperture. The organism is present, not performing.</string>
+    <string name="haptics_checking">HAPTICS / CHECKING</string>
+    <string name="lab_label">STATE LAB / MANUAL PREVIEW</string>
+</resources>

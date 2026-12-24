@@ -1,0 +1,7 @@
+* text=auto
+*.jar binary
+*.ttf binary
+*.png binary
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+app/src/main/assets/licenses/*.txt whitespace=-blank-at-eol
