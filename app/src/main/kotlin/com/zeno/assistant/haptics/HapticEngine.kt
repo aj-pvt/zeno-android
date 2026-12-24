@@ -1,5 +1,6 @@
 package com.zeno.assistant.haptics
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Build
 import android.os.VibrationEffect
@@ -8,6 +9,7 @@ import android.os.VibratorManager
 import com.zeno.assistant.core.organism.HapticSignature
 
 /** Feature-detected primitives with a documented one-shot fallback; never claims unsupported support. */
+@SuppressLint("WrongConstant") // Dynamic arrays contain only the Android primitive constants below.
 class HapticEngine(context: Context) {
     private val vibrator: Vibrator? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         (context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager)?.defaultVibrator
