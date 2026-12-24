@@ -11,10 +11,17 @@
 ## Current milestone
 
 - Milestone 0: repository inspection complete; no legacy files or design reference found.
-- Milestones 1–2: renderer, state controller, haptics and foreground microphone diagnostic source implemented.
-- 21 JUnit tests (19 pure Kotlin core tests and 2 manifest contract tests) and 4 Python APK-validator tests passed in the sandbox. Kotlin app sources also compiled against Android API 34 with a temporary R stub; this is not a full Gradle/APK build.
+- Milestones 1–2: renderer, state controller, haptics and foreground microphone diagnostic are **BUILD VERIFIED** in GitHub Actions.
+- 21 JUnit tests (19 pure Kotlin core tests and 2 manifest contract tests) and 4 Python APK-validator tests passed in CI and standalone. Kotlin app sources also compiled against Android API 34 with a temporary R stub in the sandbox.
 - No physical Galaxy A52s, emulator, native model, wake-word, STT, TTS, cloud, overlay or battery verification is claimed.
 - The APK validator checks ZIP integrity, duplicate entries, ABI, model compression and font licenses; it reports when no native libraries/models are packaged. It does not prove JNI or model compatibility.
+
+## GitHub Actions
+
+- Successful Android workflow: <https://github.com/aj-pvt/zeno-android/actions/runs/51638895348>
+- Downloadable debug APK artifact: <https://github.com/aj-pvt/zeno-android/actions/runs/51638895348/artifacts/17790540489> (14-day retention).
+- The run passed wrapper validation, 21 JUnit tests, 4 APK-validator tests, Android lint, debug APK assembly and APK packaging validation. The APK is pure Kotlin/Canvas: no native libraries or models are packaged yet.
+- The release workflow is prepared but was not run; signing requires dedicated GitHub Actions secrets and a persistent key.
 
 ## Commands
 

@@ -46,8 +46,8 @@ The current renderer has no native libraries, cloud calls, model assets, backgro
 | Milestone | Scope | Status | Verification |
 | --- | --- | --- | --- |
 | 0 | Repository audit, architecture, dependency and preservation plan | IMPLEMENTED | Checkout inspection; no legacy assets found. |
-| 1 | Procedural void, membranes, filaments, fragments, materials, dormant/waking/ready | IMPLEMENTED | Pure Kotlin geometry/controller tests; Android build/lint in CI; device pending. |
-| 2 | Twelve physical states, interruption, demand rendering, haptics, real PCM analysis | IMPLEMENTED | Pure Kotlin tests; Android integration/device pending. |
+| 1 | Procedural void, membranes, filaments, fragments, materials, dormant/waking/ready | BUILD VERIFIED | Pure Kotlin tests, Android lint and debug APK passed in CI; device pending. |
+| 2 | Twelve physical states, interruption, demand rendering, haptics, real PCM analysis | BUILD VERIFIED | Pure Kotlin tests, Android lint and debug APK passed in CI; device pending. |
 | 3 | System overlay, compact/expanded surfaces, gestures, accessibility | NOT STARTED | Instrumentation and physical overlay tests. |
 | 4 | Wake word, enrollment, DSP, pre-roll and formal microphone arbitration | NOT STARTED | Whisper/rapid speech, preemption and zero-drop handoff tests. |
 | 5 | Moonshine v2 Tiny evaluation and STT integration | NOT STARTED | Verify actual model/runtime/license, latency and native RAM. |
