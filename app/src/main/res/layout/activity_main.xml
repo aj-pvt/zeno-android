@@ -4,200 +4,66 @@
     android:layout_height="match_parent"
     android:fillViewport="true"
     android:scrollbars="none"
-    android:background="#080B0A">
+    android:background="#0E0F11">
 <LinearLayout
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="18dp">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
-        <TextView
-            android:id="@+id/eyebrow"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/eyebrow"
-            android:textColor="#718078"
-            android:textSize="11sp"
-            android:letterSpacing="0.08" />
-        <TextView
-            android:id="@+id/header_status"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/header_status"
-            android:textColor="#C5DF74"
-            android:textSize="10sp"
-            android:letterSpacing="0.04" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/title"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="13dp"
-        android:text="@string/title"
-        android:textColor="#D8D5C9"
-        android:textSize="31sp"
-        android:letterSpacing="-0.025" />
-
-    <TextView
-        android:id="@+id/subtitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="3dp"
-        android:text="@string/subtitle"
-        android:textColor="#8D998D"
-        android:textSize="13sp" />
+    android:padding="12dp">
 
     <FrameLayout
         android:id="@+id/organism_stage"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:minHeight="245dp"
-        android:importantForAccessibility="no">
+        android:layout_height="440dp">
         <com.zeno.assistant.organism.OrganismView
             android:id="@+id/organism"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
-        <TextView
-            android:id="@+id/stage_label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom|start"
-            android:layout_marginBottom="8dp"
-            android:text="@string/stage_label"
-            android:textColor="#536256"
-            android:textSize="9sp"
-            android:letterSpacing="0.08" />
-        <TextView
-            android:id="@+id/stage_hint"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom|end"
-            android:layout_marginBottom="8dp"
-            android:text="@string/stage_hint"
-            android:textColor="#718078"
-            android:textSize="9sp"
-            android:letterSpacing="0.04" />
     </FrameLayout>
 
-    <View
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#273229" />
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+        <Button android:id="@+id/run_demo" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="@string/run_demo" android:textAllCaps="false" android:textColor="#F1EEE6" android:background="#17191C" android:textSize="12sp" />
+        <Button android:id="@+id/pause_button" android:layout_width="wrap_content" android:layout_height="48dp" android:minWidth="72dp" android:text="@string/pause" android:textAllCaps="false" android:textColor="#F1EEE6" android:background="#17191C" android:textSize="12sp" />
+    </LinearLayout>
+
+    <GridLayout android:id="@+id/theme_grid" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:columnCount="4" />
+    <GridLayout android:id="@+id/state_grid" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:columnCount="4" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginTop="11dp">
-        <TextView
-            android:id="@+id/state_name"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/state_ready"
-            android:textColor="#C5DF74"
-            android:textSize="13sp"
-            android:letterSpacing="0.08" />
-        <TextView
-            android:id="@+id/render_status"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/render_idle"
-            android:textColor="#718078"
-            android:textSize="9sp" />
+        android:gravity="center_vertical">
+        <EditText android:id="@+id/word_input" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:hint="@string/word_hint" android:inputType="textCapSentences" android:singleLine="true" android:imeOptions="actionDone" android:textColor="#F1EEE6" android:textColorHint="#8A8D92" android:background="#17191C" android:paddingStart="10dp" android:paddingEnd="10dp" android:textSize="13sp" />
+        <Button android:id="@+id/say_button" android:layout_width="wrap_content" android:layout_height="48dp" android:minWidth="64dp" android:layout_marginStart="6dp" android:text="@string/say" android:textAllCaps="false" android:textColor="#F1EEE6" android:background="#17191C" android:textSize="12sp" />
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/state_description"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
-        android:minLines="2"
-        android:text="@string/ready_description"
-        android:textColor="#BEBFB2"
-        android:textSize="13sp" />
+    <Button android:id="@+id/transcript_button" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="6dp" android:text="@string/demo_transcript" android:textAllCaps="false" android:textColor="#F1EEE6" android:background="#17191C" android:textSize="12sp" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginTop="8dp">
-        <TextView
-            android:id="@+id/mic_status"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/mic_off"
-            android:textColor="#718078"
-            android:textSize="9sp" />
-        <TextView
-            android:id="@+id/haptic_status"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/haptics_checking"
-            android:textColor="#718078"
-            android:textSize="9sp" />
+    <TextView android:id="@+id/state_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="@string/state_ready" android:textColor="#D8AA58" android:textSize="13sp" />
+    <TextView android:id="@+id/state_description" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/manual_preview" android:textColor="#C4C3BD" android:textSize="13sp" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+        <Button android:id="@+id/mic_button" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="@string/mic_start" android:textAllCaps="false" android:textColor="#F1EEE6" android:background="#17191C" android:textSize="12sp" />
+        <Button android:id="@+id/haptic_button" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="@string/haptics_on" android:textAllCaps="false" android:textColor="#F1EEE6" android:background="#17191C" android:textSize="12sp" />
     </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginTop="9dp">
-        <Button
-            android:id="@+id/mic_button"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:layout_marginEnd="5dp"
-            android:text="@string/mic_start"
-            android:textAllCaps="false"
-            android:textColor="#D8D5C9"
-            android:background="#111614"
-            android:textSize="12sp" />
-        <Button
-            android:id="@+id/haptic_button"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:layout_marginStart="5dp"
-            android:text="@string/haptics_on"
-            android:textAllCaps="false"
-            android:textColor="#D8D5C9"
-            android:background="#111614"
-            android:textSize="12sp" />
+    <TextView android:id="@+id/mic_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/mic_off" android:textColor="#8A8D92" android:textSize="11sp" />
+    <TextView android:id="@+id/haptic_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="@string/haptics_checking" android:textColor="#8A8D92" android:textSize="11sp" />
+    <TextView android:id="@+id/render_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/render_idle" android:textColor="#8A8D92" android:textSize="11sp" />
+    <TextView android:id="@+id/shader_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="@string/shader_waiting" android:textColor="#8A8D92" android:textSize="11sp" />
+    <TextView android:id="@+id/quality_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="@string/quality_default" android:textColor="#8A8D92" android:textSize="11sp" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
+        <Button android:id="@+id/quality_auto" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="@string/auto_quality" android:textAllCaps="false" android:textColor="#F1EEE6" android:background="#17191C" android:textSize="11sp" />
+        <Button android:id="@+id/quality_scale" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="@string/scale_default" android:textAllCaps="false" android:textColor="#F1EEE6" android:background="#17191C" android:textSize="11sp" />
+        <Button android:id="@+id/quality_steps" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="@string/steps_default" android:textAllCaps="false" android:textColor="#F1EEE6" android:background="#17191C" android:textSize="11sp" />
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/lab_label"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="13dp"
-        android:layout_marginBottom="4dp"
-        android:text="@string/lab_label"
-        android:textColor="#718078"
-        android:textSize="10sp"
-        android:letterSpacing="0.06" />
-
-    <GridLayout
-        android:id="@+id/state_grid"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:columnCount="4"
-        android:rowCount="3"
-        android:useDefaultMargins="false" />
-
 </LinearLayout>
 </ScrollView>

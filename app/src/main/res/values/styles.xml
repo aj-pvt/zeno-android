@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="ZenoTheme" parent="android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">#080B0A</item>
-        <item name="android:statusBarColor">#080B0A</item>
-        <item name="android:navigationBarColor">#080B0A</item>
-        <item name="android:colorAccent">#C5DF74</item>
+        <item name="android:windowBackground">#0E0F11</item>
+        <item name="android:statusBarColor">#0E0F11</item>
+        <item name="android:navigationBarColor">#0E0F11</item>
+        <item name="android:colorAccent">#D8AA58</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

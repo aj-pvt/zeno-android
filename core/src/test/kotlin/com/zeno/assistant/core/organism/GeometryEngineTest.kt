@@ -4,74 +4,89 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.math.abs
 import kotlin.math.hypot
 
 class GeometryEngineTest {
-    @Test fun geometryIsDeterministicAndReusesBuffers() {
-        val engine = GeometryEngine()
-        val controller = OrganismController(OrganismState.READY)
-        val frame = GeometryFrame()
-        engine.update(controller, 1.25f, frame)
-        val void = frame.void.copyOf()
-        val sheet = frame.sheets[0].vertices.copyOf()
-        engine.update(controller, 1.25f, frame)
-        assertTrue(void.contentEquals(frame.void))
-        assertTrue(sheet.contentEquals(frame.sheets[0].vertices))
+    @Test fun eightDropletsHaveCoreAtZeroAndReferenceRadii() {
+        val model = LiquidPhysics()
+        assertEquals(8, model.droplets.size)
+        assertEquals(.42f, target(0, OrganismState.READY, 0f).radius, .0001f)
+        assertEquals(.2f, target(1, OrganismState.READY, 0f).radius, .0001f)
+        assertEquals(.14f, target(0, OrganismState.DORMANT, 0f).radius, .0001f)
+        assertEquals(.02f, target(7, OrganismState.DORMANT, 0f).radius, .0001f)
     }
 
-    @Test fun voidIsIrregularAndClosesInDormant() {
-        val engine = GeometryEngine()
-        val frame = GeometryFrame()
-        val ready = OrganismController(OrganismState.READY)
-        engine.update(ready, 0f, frame)
-        val readyRadii = radii(frame.void)
-        assertTrue(readyRadii.max() - readyRadii.min() > 0.05f)
-        val dormant = OrganismController(OrganismState.DORMANT)
-        engine.update(dormant, 0f, frame)
-        val dormantRadii = radii(frame.void)
-        assertTrue(readyRadii.max() > dormantRadii.max() * 3f)
+    @Test fun worldScaleIs159DpAt440AndUniformOnNarrowScreens() {
+        val model = LiquidPhysics()
+        model.setSize(440f)
+        assertEquals(158.865f, model.worldScale(), .01f)
+        assertEquals(220f, model.screen(0f, 0f).x, .001f)
+        assertEquals(319f, model.screen(0f, 0f).y, .001f)
+        model.setSize(320f)
+        assertEquals(320f / 440f, model.sceneScale, .0001f)
+        assertEquals(158.865f * 320f / 440f, model.worldScale(), .01f)
     }
 
-    @Test fun microphoneBandsChangeActualGeometry() {
-        val engine = GeometryEngine()
-        val controller = OrganismController(OrganismState.LISTENING)
-        val frame = GeometryFrame()
-        engine.update(controller, 1f, frame)
-        val baseline = frame.sheets[0].vertices.copyOf()
-        controller.setMicrophoneEnergy(1f, 0f, 0f)
-        engine.update(controller, 1f, frame)
-        assertFalse(baseline.contentEquals(frame.sheets[0].vertices))
-        val low = frame.sheets[0].vertices.copyOf()
-        controller.setMicrophoneEnergy(0f, 1f, 0f)
-        engine.update(controller, 1f, frame)
-        assertFalse(low.contentEquals(frame.sheets[0].vertices))
-        val mid = frame.sheets[0].vertices.copyOf()
-        controller.setMicrophoneEnergy(0f, 0f, 1f)
-        engine.update(controller, 1f, frame)
-        assertFalse(mid.contentEquals(frame.sheets[0].vertices))
-    }
-
-    @Test fun allGeometryRemainsFiniteAcrossStates() {
-        val engine = GeometryEngine()
-        val frame = GeometryFrame()
-        for (state in OrganismState.entries) {
-            val controller = OrganismController(state)
-            engine.update(controller, 0.75f, frame)
-            for (value in frame.void) assertTrue(value.isFinite())
-            for (sheet in frame.sheets) for (value in sheet.vertices) assertTrue(value.isFinite())
-            for (fragment in frame.fragments) for (value in fragment.vertices) assertTrue(value.isFinite())
-            for (filament in frame.filaments) for (value in filament.vertices) assertTrue(value.isFinite())
+    @Test fun stateChangesPreservePositionsAndVelocities() {
+        val model = LiquidPhysics()
+        model.warmup()
+        val before = model.droplets.map { listOf(it.x, it.y, it.z, it.vx, it.vy, it.vz, it.r, it.vr) }
+        model.setState(OrganismState.UNDERSTANDING)
+        model.droplets.forEachIndexed { i, b ->
+            assertEquals(before[i][0], b.x, 0f); assertEquals(before[i][1], b.y, 0f); assertEquals(before[i][2], b.z, 0f)
+            assertEquals(before[i][3], b.vx, 0f); assertEquals(before[i][4], b.vy, 0f); assertEquals(before[i][5], b.vz, 0f)
+            assertEquals(before[i][6], b.r, 0f); assertEquals(before[i][7], b.vr, 0f)
         }
     }
 
-    @Test fun errorDisconnectsOneFilament() {
-        val engine = GeometryEngine()
-        val frame = GeometryFrame()
-        val controller = OrganismController(OrganismState.ERROR)
-        engine.update(controller, 0f, frame)
-        assertEquals(0.47f, frame.filaments[5].reach, 0.001f)
-        assertTrue(frame.filaments[0].reach > frame.filaments[5].reach)
+    @Test fun processingShedsShrinkingOrbitingDrops() {
+        val first = target(1, OrganismState.PROCESSING, 0f)
+        val second = target(2, OrganismState.PROCESSING, 0f)
+        assertTrue(first.radius > second.radius)
+        assertEquals(.5f, hypot(first.x, first.y / .45f), .0001f)
+        assertEquals(55f, first.stiffness, 0f); assertEquals(7f, first.damping, 0f)
     }
 
-    private fun radii(points: FloatArray): List<Float> = (points.indices step 2).map { hypot(points[it] + 0.045f, points[it + 1] - 0.025f) }
+    @Test fun executingUsesTurningRingAndErrorSplits() {
+        val a = target(1, OrganismState.EXECUTING_TOOLS, 0f)
+        val b = target(1, OrganismState.EXECUTING_TOOLS, 1f)
+        assertEquals(.6f, hypot(a.x, a.y), .0001f)
+        assertTrue(abs(a.x - b.x) > .1f)
+        assertEquals(70f, a.stiffness, 0f); assertEquals(8f, a.damping, 0f)
+        val ready = target(1, OrganismState.READY, 0f)
+        val error = target(1, OrganismState.ERROR, 0f)
+        assertEquals(.42f, error.x - ready.x, .0001f)
+        assertEquals(-.16f, error.y - ready.y, .0001f)
+    }
+
+    @Test fun realLowBandAndPlaybackChangeTargetsWithoutSyntheticVoice() {
+        val silent = target(0, OrganismState.LISTENING, 0f, 0f)
+        val loud = target(0, OrganismState.LISTENING, 0f, 1f)
+        assertTrue(abs(loud.x) > abs(silent.x)); assertTrue(loud.radius > silent.radius)
+        val speechSilent = target(0, OrganismState.SPEAKING, 0f, playback = 0f)
+        val speechLoud = target(0, OrganismState.SPEAKING, 0f, playback = 1f)
+        assertTrue(abs(speechLoud.x) > abs(speechSilent.x))
+    }
+
+    @Test fun fixedAccumulatorClampsLongFramesAndUses120Hz() {
+        var count = 0
+        val stepper = FixedStepper { count++ }
+        stepper.advance(10f)
+        assertEquals(6, count)
+        assertTrue(stepper.accumulator < LiquidPhysics.FIXED_STEP)
+        stepper.advance(-1f)
+        assertEquals(6, count)
+    }
+
+    @Test fun dormantStopsAfterBoundedDirectDismissalAndReducedMotionStopsIdle() {
+        val model = LiquidPhysics()
+        model.setState(OrganismState.DORMANT)
+        assertTrue(model.needsFrame())
+        repeat(100) { model.step(LiquidPhysics.FIXED_STEP) }
+        assertFalse(model.needsFrame())
+        val reduced = LiquidPhysics().apply { reducedMotion = true; warmup() }
+        repeat(240) { reduced.step(LiquidPhysics.FIXED_STEP) }
+        assertFalse(reduced.needsFrame())
+    }
 }

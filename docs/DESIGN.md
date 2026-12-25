@@ -1,42 +1,41 @@
-# The Null Organism — visual engineering
+# Zeno — approved liquid-metal UI
 
-The approved direction is retained: an unfamiliar computational life-form, discovered rather than designed. No reference file was present in the checkout; this document records the implementation's visual contract.
+The approved source is [`zeno-reference.html`](zeno-reference.html), copied byte-for-byte from the owner attachment (SHA-256 `c8d8158fd6f7e6117026d34bbf6d2e110e3c29c7ac30731ab9f6a04ac7b24297`). The old Canvas void/membrane/fragment organism is removed; the current body is an AGSL ray-marched liquid-metal field.
 
-## Anatomy and hierarchy
+## Anatomy and rendering
 
-- **Void:** irregular, asymmetric aperture, offset slightly left/up; a torn notch and unequal harmonics prevent a circle. Its dark radial depth remains visible in every state, mostly sealed in Dormant.
-- **Membrane:** four overlapping, tapered annular sheets, each a reusable 6×28 parametric mesh. They are not a ring: each is an incomplete, irregular sector with independent offsets and deformation. Only outer/inner boundaries and two internal contours are drawn; mesh vertices still deform physically.
-- **Filaments:** nine restrained Bézier tendons linking inner anchors to fragments. Partial reach is controlled by state; no decorative particles. Error leaves a discontinuity; tools have separate branches that only activate for supplied lifecycle progress.
-- **Exoskeleton:** nine authored irregular mineral shards, not symmetric armor. Pale calcite and ceramic alternate with obsidian, oxidized stone and copper. Facet lines are sparse and structural.
-- **Internal signal:** sulfur phosphor is drawn under fragments on short inner membrane contours and filament paths. No bloom, rainbow gradients, orb, ring, waveform or glass panel.
-- **Hierarchy:** the organism is central; editorial typography and readable state controls sit below it on flat mineral surfaces. The current UI is an in-app state lab, not a system overlay.
+- Eight droplets, core index 0; smooth minimum `k=.24`. The shader preserves the reference `map()`, lighting/highlight, Fresnel, under-glow, crystal, surface wobble and needles. The `80`-step march, `t=1.4`, hit threshold `.0025`, march multiplier `.6`, and `t>5` cutoff are unchanged at default quality.
+- AGSL uses top-left coordinates: `R.y-fragCoord.y`. The fake host background and bars are removed. Outside the body the shader returns premultiplied `vec4(AC*halo,halo)` with `halo=.3*gw*exp(-m*11.)`; hit pixels remain opaque.
+- Android's public `RuntimeShader` array setter supports `float[]`; the reference's `vec4 B[8]` data is represented as flat `float B[32]` and reconstructed in the shader. The math and eight-droplet ordering are unchanged.
+- The stage is `440dp`. One world unit is `440/2/(1.154*1.2)=158.865dp`; narrow widths uniformly scale the body by `min(1,widthDp/440)`. Words remain `17sp` for readability.
+- `TextureView` plus `HardwareRenderer` renders to a real scaled buffer (`1.00`, `.75`, `.50`). The word overlay is a separate transparent Canvas; it does not render the organism. Android 13/API 33 is required for AGSL; older supported builds show an explicit diagnostics message rather than a fake Canvas replacement.
 
-## Materials and typography
+## Physics and state
 
-Abyssal ink `#080B0A`, obsidian `#111614`, dark mineral `#202722`, calcite `#D8D5C9`, ceramic `#BEBFB2`, oxidized mineral `#718078`, sulfur `#C5DF74`, copper `#B46F42`. Instrument Sans supplies display/body/labels; Azeret Mono supplies telemetry. Both are SIL OFL 1.1; licenses are packaged. No default Roboto is selected by the app UI.
+- Pure Kotlin `target()` and `step()` are in `LiquidPhysics.kt`. `Choreographer` drives a clamped `.05s` frame delta and a `1/120s` accumulator. State changes alter targets and impulses only; positions and velocities are never reset.
+- Reference stiffness/damping/cohesion: base `38/6`, dormant `26/6`, understanding `120/12`, processing `55/7`, executing `70/8`; cohesion `9`, drag `260/20`, other droplets `22`; radius spring `90/9`. Kicks: Waking `2.6`, Interrupted `3.2`, Error `1.4`; Completed adds `1.4` to wobble velocity.
+- Processing sheds shrinking orbiting droplets. Executing forms a turning ring. Understanding enables the crystal. Error splits the droplets and uses red. Dormant stops continuous scheduling; a direct entry has at most a bounded `.72s` settle, while Dismissal's existing controller transition stops immediately on Dormant.
+- Drag retains velocity on release (fling); nearby touch leans by `.12`. Reduced-motion settings suppress idle motion, kicks, sparks and word travel, while still allowing explicit state changes to settle.
 
-## Motion and state profiles
+## Words and tools
 
-| State | Physical difference | Signal / motion |
-| --- | --- | --- |
-| Dormant | Aperture mostly sealed; fragments converge; membranes fold inward | No continuous rendering; haptics off. |
-| Waking | Fragments separate, void opens, membranes unfold, filaments establish | Fast spring; propagation tied to the transition; auto Ready. |
-| Ready | Stable aperture and open membranes | Static by default; no fake breathing. |
-| Listening | Outer spread and tension increase | Low/mid/high real microphone energy deform separate geometry. |
-| Understanding | Membranes contract; fragments align; void narrows | Ordered pathway reconfiguration; activity only if supplied. |
-| Processing | More intricate tension and alignment | Activity-driven filament pulses; zero activity means no fake progress. |
-| Executing tools | Branch reach available for real operations | Individual branches only appear for nonzero tool lifecycle progress. |
-| Speaking | Tension and membrane detail increase | Real playback amplitude drives traveling waves; no TTS is bundled yet. |
-| Interrupted | Immediate signal cancellation; geometry settles from current position | No explosion; preserves the last meaningful spring state. |
-| Completed | Ordered alignment; restrained unified pulse | One bounded pulse, then static. |
-| Error | Fragment 5 shifts/rotates; filament 5 is discontinuous | Copper/oxidized material, no flashing red. |
-| Dismissal | Filaments retract, membranes contract, fragments converge | Spring-damped fold; auto Dormant and render suspension. |
+- Words are born at core index 0, spring upward with `-220` initial velocity, `90/11` position spring and `220/13` scale spring; rotation is clamped to `±.15` radians from velocity; float is `2/3dp`. Birth rings and nine sparks per evicted/tapped word are preserved.
+- Chips: obsidian `#0E0F11`, `9dp` corners, Instrument Sans `500` at `17sp`; user/tool accent text, reply `#F1EEE6`. Four-line maximum; evicted words burst and are pulled back to the core, adding `.012` wobble velocity when consumed.
+- Streaming tokens are buffered to whole words. Normal gap is `90–210ms`; backlog uses a fixed shortened gap targeting `240ms` (within the requested approximately `300ms` maximum). Offline STT results use `35–55ms` quick stagger; no live transcription is simulated. The manual transcript button explicitly labels typed text as a demo.
+- One chip per tool step ID; a tick is added only on `SUCCESS`. The explicit demo script labels its simulated tool successes; manual state selection does not invent tool or Groq results.
+- A long reply opens a plain, full-screen, scrollable obsidian sheet when the body is tapped. The full text is TalkBack-readable and remains separate from the four-line visual buffer.
 
-## Graphics and performance choices
+## Colour and signals
 
-- Native `Canvas` plus a hardware-accelerated `View`: no OpenGL context, shader compiler, full-screen effect or unnecessary dependency. The object is bounded to a compact viewport; no continuous full-screen rendering.
-- Geometry uses fixed `FloatArray` buffers and reusable `Path`, `Paint`, `Matrix` and shader objects. Trigonometric lookup tables are precomputed; only a few global phase and rotation trig calls occur per frame.
-- A critically damped/controlled spring interpolates ten physical properties; transitions are interruptible. `Choreographer` is demand-driven and removed on detach, hidden window or Activity pause. Dormant and settled Ready stop scheduling.
-- Real microphone diagnostic: 16 kHz mono PCM16, 512-point Hann-window FFT, low 80–400 Hz, mid 400–2 kHz, high 2–7 kHz, adaptive floor, attack/release smoothing. It is foreground-only and permission-controlled; no audio is stored.
-- Real TTS amplitude interface exists as an RMS envelope, but no TTS runtime is bundled. The manual state lab does not invent microphone, model or tool activity.
-- Target 60 FPS is not a measured claim. The view exposes actual frame interval diagnostics; physical A52s frame pacing, thermal, RAM and battery measurements remain pending.
+| Theme | Primary | Listening | Processing/tools |
+| --- | --- | --- | --- |
+| Brass (default) | `216,170,88` | `244,214,150` | `190,128,60` |
+| Ember | `232,128,72` | `246,184,128` | `196,84,52` |
+| Verdigris | `88,176,152` | `158,216,194` | `52,128,116` |
+| Pearl | `214,210,200` | `244,240,230` | `160,164,168` |
+
+Colour eases at `3/s`. `232,70,56` is reserved for Error or an explicit recording signal. Listening low-band energy controls spread/radius; mid controls wobble; high controls needles. Speaking uses current playback PCM amplitude, not synthesis timing. The reference's synthetic `voice()` is intentionally not used in production; the demo does not fake audio amplitude.
+
+## Diagnostics
+
+The UI reports actual Choreographer frame interval, AGSL status, resolution scale and march steps. Automatic quality lowers after 60 sustained intervals over `22ms`: `1.00/80 → .75/80 → .75/64 → .50/64 → .50/48`, with a cooldown. Manual controls disable automatic changes. Frame interval is not a GPU-time or 60 FPS claim; physical A52s verification is pending.

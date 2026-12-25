@@ -1,18 +1,16 @@
-# Zeno — The Null Organism
+# Zeno — liquid-metal organism
 
-A living, alien, local-first Android intelligence, engineered for Samsung Galaxy A52s 5G / Snapdragon 778G / Android 13. This checkout targets the owner's installed `com.heygemini.wakeword` application; it must not coexist under a different ID or modify enrollment data without an audited migration.
+Android/Kotlin implementation of the owner's approved UI for Samsung Galaxy A52s 5G / Snapdragon 778G / Android 13. This checkout targets the installed `com.heygemini.wakeword` application and must preserve its 100 enrolled clips. It does not coexist under a different ID.
 
-## What exists now
+## Current scope
 
-- A real, procedural Android Canvas organism: irregular void, four deforming membranes, nine mineral fragments and nine filaments.
-- Twelve interruptible physical states, demand-driven rendering, haptic capability detection and an explicit manual state lab.
-- Optional foreground microphone diagnostics: real 16 kHz PCM FFT, three-band reactivity, adaptive floor and silence settling. No audio is stored.
-- Pure Kotlin geometry/state/audio tests, Android lint/build configuration, APK packaging validation and GitHub Actions debug/release workflows.
-- No wake-word service, STT, TTS, LLM, system overlay, memory or model runtime is implemented yet. The manual state lab is not a claim that those systems are running.
+- **Milestone 0:** package ID enforced; backup/signing/version gates and legacy audit instructions added. Legacy source, backup/APK, installed version and signer are still required from the owner; clip format and voice lock are not invented.
+- **Milestone 1:** eight-droplet AGSL `RuntimeShader` port, fixed 120 Hz physics, spring words/sparks, four palettes, touch/drag, full-reply sheet, explicit demo, diagnostics and adaptive shader quality. The old Canvas organism is removed.
+- Existing sound state controller, FFT, haptics, tests and CI are retained. The microphone is a foreground diagnostic only; no STT, TTS, wake-word, Groq, overlay, memory or recorder is implemented.
 
 ## Build
 
-Requirements: JDK 17, Android SDK 34, build-tools 34.0.0, Gradle wrapper 8.7. The wrapper is committed; no global Gradle installation is required.
+Requirements: JDK 17, Android SDK 34, build-tools 34.0.0, Gradle wrapper 8.7. The wrapper is committed.
 
 ```bash
 ./gradlew :core:test :app:testDebugUnitTest
@@ -29,22 +27,22 @@ Windows PowerShell:
 .\scripts\legacy_preinstall.ps1 -NewApk .\app\build\outputs\apk\debug\app-debug.apk
 ```
 
-The application ID defaults to and enforces `com.heygemini.wakeword`; debug suffixes and other IDs are rejected. The default ABI is `arm64-v8a`; an explicit `-PzenoAbi=x86_64` override is available for emulator diagnostics only. The checkout default versionCode is `2`; the installed version is unknown, so pass `-PzenoVersionCode=<installed or higher>` when supplied. See [legacy preservation](docs/LEGACY_PRESERVATION.md) before any install.
+The application ID is enforced as `com.heygemini.wakeword`; debug suffixes and other IDs are rejected. Default ABI is `arm64-v8a`; `-PzenoAbi=x86_64` is available only for emulator diagnostics. The checkout default `versionCode` is `2`; the installed value is unknown. Use `-PzenoVersionCode=<installed or higher>` when supplied. See [legacy preservation](docs/LEGACY_PRESERVATION.md) for backup, `apksigner verify --print-certs`, mismatch handling and owner inputs. Never uninstall or clear the installed app.
 
-## GitHub Actions and APKs
+## CI and APK
 
-- `Android` runs on pushes, pull requests and manual dispatch: wrapper validation, unit tests, lint, debug APK build and APK inspection. Successful runs upload `zeno-debug-apk` from Actions artifacts.
-- `Release` runs on `v*` tags or manual dispatch. It requires GitHub Actions secrets `ZENO_KEYSTORE_BASE64`, `ZENO_KEYSTORE_PASSWORD`, `ZENO_KEY_ALIAS`, `ZENO_KEY_PASSWORD`. It verifies signing and packaging, uploads `zeno-release-apk`, and attaches the APK to a tagged GitHub release.
-- The original installed signing key must match. Never commit a keystore or credentials. Debug and release APKs signed with different keys cannot update one another at the same application ID; do not create a parallel debug ID to bypass this.
-- CI success is not physical-device verification. No Galaxy A52s, emulator, model-runtime, performance or battery result is claimed without an actual run.
+- `Android` runs on pushes, pull requests and manual dispatch: wrapper validation, Kotlin/Python tests, lint, debug APK build and packaging validation. The artifact is `zeno-debug-apk`.
+- `Release` is prepared for a persistent original signing key via GitHub secrets. It does not assume that the CI debug signer matches the owner installation.
+- CI/build success is not physical-device verification. 60 FPS, AGSL output, haptics, microphone behavior and enrollment preservation remain UNVERIFIED on the A52s until owner testing.
 
 ## Documentation
 
+- [Approved reference (exact copy)](docs/zeno-reference.html)
 - [Legacy preservation and PowerShell preinstall checks](docs/LEGACY_PRESERVATION.md)
-- [Architecture and milestone roadmap](docs/ARCHITECTURE.md)
 - [Visual engineering specification](docs/DESIGN.md)
-- [Verification record and device checklist](docs/VERIFICATION.md)
-- [Technical risk register](docs/RISKS.md)
+- [Architecture and milestone roadmap](docs/ARCHITECTURE.md)
+- [Verification and phone checklist](docs/VERIFICATION.md)
+- [Technical risks](docs/RISKS.md)
 - [Font provenance and licenses](docs/FONTS.md)
 
-Fonts: Instrument Sans and Azeret Mono, SIL Open Font License 1.1. Licenses are bundled under `app/src/main/assets/licenses/`.
+Instrument Sans and Azeret Mono are bundled under SIL OFL 1.1; licenses are in `app/src/main/assets/licenses/`.
