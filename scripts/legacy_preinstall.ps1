@@ -28,7 +28,8 @@ function Find-SdkTool([string]$name, [string]$override) {
         if (-not (Test-Path $override)) { Stop-Safe "$name not found at $override" }
         return $override
     }
-    $command = Get-Command "$name.bat", $name -ErrorAction SilentlyContinue | Select-Object -First 1
+    $command = Get-Command "$name.bat" -ErrorAction SilentlyContinue
+    if (-not $command) { $command = Get-Command $name -ErrorAction SilentlyContinue }
     if ($command) { return $command.Source }
     $roots = @($env:ANDROID_HOME, $env:ANDROID_SDK_ROOT, (Join-Path $env:LOCALAPPDATA 'Android\Sdk')) | Where-Object { $_ }
     foreach ($root in $roots) {
@@ -92,7 +93,7 @@ function Test-Backup([string]$path) {
         if (-not $sizeText) { break }
         $size = [Convert]::ToInt64($sizeText, 8)
         if ($name -like "apps/$package/*" -and $name -notlike '*/_manifest' -and $size -gt 0) { $found = $true }
-        $position += 512 + ([Math]::Ceiling($size / 512) * 512)
+        $position += 512 + [long]([Math]::Ceiling($size / 512.0) * 512)
     }
     if (-not $found) { Stop-Safe 'The backup contains no non-manifest package data. Android 13 may refuse backup when allowBackup is false. Obtain a verified legacy export or a rooted backup before installing.' }
 }

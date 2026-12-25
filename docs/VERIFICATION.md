@@ -24,7 +24,8 @@
 
 - Milestone 0 commit: `a4d4527` — <https://github.com/aj-pvt/zeno-android/actions/runs/51697053022> — **VERIFIED green** (tests, lint, APK assembly/validation). Debug APK artifact: <https://github.com/aj-pvt/zeno-android/actions/runs/51697053022/artifacts/17814070098> (14-day retention; old Canvas UI, not M1).
 - Historical baseline before the AGSL port: <https://github.com/aj-pvt/zeno-android/actions/runs/51639471977> (green for the old Canvas implementation only; not evidence for M1).
-- Milestone 1 initial commit `4e1f082`: <https://github.com/aj-pvt/zeno-android/actions/runs/51698117608> — green for Kotlin/lint/APK, before the SkSL uniform-index fix. The follow-up commit adds the Skia compiler check and is the authoritative M1 run.
+- Milestone 1 authoritative commit `cfc8330`: <https://github.com/aj-pvt/zeno-android/actions/runs/51699093146> — **VERIFIED green** (Skia shader compile, 35 Kotlin/JUnit tests, 5 Python tests, lint, APK assembly/validation). Debug APK artifact: <https://github.com/aj-pvt/zeno-android/actions/runs/51699093146/artifacts/17814121870> (1,071,253 bytes; 14-day retention; debug signer not assumed to match owner).
+- Initial M1 commit `4e1f082`: <https://github.com/aj-pvt/zeno-android/actions/runs/51698117608> — green for Kotlin/lint/APK before the SkSL uniform-index fix; superseded by `cfc8330`.
 
 ## Commands
 
