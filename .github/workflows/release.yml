@@ -48,14 +48,18 @@ jobs:
         run: ./gradlew :app:lintRelease
       - name: Build signed release APK
         env:
+          ZENO_INSTALLED_VERSION_CODE: ${{ vars.ZENO_INSTALLED_VERSION_CODE }}
           ZENO_KEYSTORE_PASSWORD: ${{ secrets.ZENO_KEYSTORE_PASSWORD }}
           ZENO_KEY_ALIAS: ${{ secrets.ZENO_KEY_ALIAS }}
           ZENO_KEY_PASSWORD: ${{ secrets.ZENO_KEY_PASSWORD }}
         run: ./gradlew :app:assembleRelease
       - name: Verify release signing and packaging
+        env:
+          ZENO_APPLICATION_ID: com.heygemini.wakeword
+          ZENO_INSTALLED_VERSION_CODE: ${{ vars.ZENO_INSTALLED_VERSION_CODE }}
         run: |
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose app/build/outputs/apk/release/app-release.apk
-          python3 scripts/verify_apk.py app/build/outputs/apk/release/app-release.apk
+          python3 scripts/verify_apk.py app/build/outputs/apk/release/app-release.apk --package com.heygemini.wakeword
       - name: Upload signed release APK
         uses: actions/upload-artifact@v4
         with:

@@ -27,5 +27,12 @@ class ManifestContractTest {
         assertTrue(document.getElementsByTagName("intent-filter").length > 0)
     }
 
+    @Test fun applicationIdDefaultsToInstalledOwnerPackage() {
+        val build = (File("app/build.gradle.kts").takeIf { it.isFile } ?: File("build.gradle.kts")).readText()
+        assertTrue(build.contains("com.heygemini.wakeword"))
+        assertTrue(build.contains("versionCode = zenoVersionCode"))
+        assertTrue(build.contains("ZENO_INSTALLED_VERSION_CODE"))
+    }
+
     private fun manifest(): File = listOf(File("src/main/AndroidManifest.xml"), File("app/src/main/AndroidManifest.xml")).first { it.isFile }
 }

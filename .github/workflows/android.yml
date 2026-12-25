@@ -36,7 +36,10 @@ jobs:
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug
       - name: Validate APK and native contents
-        run: python3 scripts/verify_apk.py app/build/outputs/apk/debug/app-debug.apk
+        env:
+          ZENO_APPLICATION_ID: com.heygemini.wakeword
+          ZENO_INSTALLED_VERSION_CODE: ${{ vars.ZENO_INSTALLED_VERSION_CODE }}
+        run: python3 scripts/verify_apk.py app/build/outputs/apk/debug/app-debug.apk --package com.heygemini.wakeword
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:

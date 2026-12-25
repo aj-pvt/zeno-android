@@ -15,6 +15,10 @@ captures/
 .cxx/
 *.aab
 *.apk
+*.ab
+legacy-backup/
+voice-clips/
+enrollment/
 output-metadata.json
 
 # IntelliJ

@@ -1,6 +1,6 @@
 # Zeno — The Null Organism
 
-A living, alien, local-first Android intelligence, engineered for Samsung Galaxy A52s 5G / Snapdragon 778G / Android 13. This is a greenfield application; it does not read or modify the previous installation.
+A living, alien, local-first Android intelligence, engineered for Samsung Galaxy A52s 5G / Snapdragon 778G / Android 13. This checkout targets the owner's installed `com.heygemini.wakeword` application; it must not coexist under a different ID or modify enrollment data without an audited migration.
 
 ## What exists now
 
@@ -25,20 +25,22 @@ Windows PowerShell:
 ```powershell
 .\gradlew.bat :core:test :app:testDebugUnitTest
 .\gradlew.bat :app:lintDebug :app:assembleDebug
-adb install -r .\app\build\outputs\apk\debug\app-debug.apk
+# Do not install until backup, signer and installed version are verified.
+.\scripts\legacy_preinstall.ps1 -NewApk .\app\build\outputs\apk\debug\app-debug.apk
 ```
 
-The application ID defaults to `com.zeno.assistant`. Override with `-PzenoApplicationId=com.example.zeno`; optional parallel debug installs can use `-PzenoDebugSuffix=.debug`. The default ABI is `arm64-v8a`; an explicit `-PzenoAbi=x86_64` override is available for emulator diagnostics only.
+The application ID defaults to and enforces `com.heygemini.wakeword`; debug suffixes and other IDs are rejected. The default ABI is `arm64-v8a`; an explicit `-PzenoAbi=x86_64` override is available for emulator diagnostics only. The checkout default versionCode is `2`; the installed version is unknown, so pass `-PzenoVersionCode=<installed or higher>` when supplied. See [legacy preservation](docs/LEGACY_PRESERVATION.md) before any install.
 
 ## GitHub Actions and APKs
 
 - `Android` runs on pushes, pull requests and manual dispatch: wrapper validation, unit tests, lint, debug APK build and APK inspection. Successful runs upload `zeno-debug-apk` from Actions artifacts.
 - `Release` runs on `v*` tags or manual dispatch. It requires GitHub Actions secrets `ZENO_KEYSTORE_BASE64`, `ZENO_KEYSTORE_PASSWORD`, `ZENO_KEY_ALIAS`, `ZENO_KEY_PASSWORD`. It verifies signing and packaging, uploads `zeno-release-apk`, and attaches the APK to a tagged GitHub release.
-- Use one dedicated persistent signing key for all release updates. Never commit a keystore or credentials. Debug and release APKs signed with different keys cannot update one another at the same application ID; configure the same signer deliberately or use a separate debug ID.
+- The original installed signing key must match. Never commit a keystore or credentials. Debug and release APKs signed with different keys cannot update one another at the same application ID; do not create a parallel debug ID to bypass this.
 - CI success is not physical-device verification. No Galaxy A52s, emulator, model-runtime, performance or battery result is claimed without an actual run.
 
 ## Documentation
 
+- [Legacy preservation and PowerShell preinstall checks](docs/LEGACY_PRESERVATION.md)
 - [Architecture and milestone roadmap](docs/ARCHITECTURE.md)
 - [Visual engineering specification](docs/DESIGN.md)
 - [Verification record and device checklist](docs/VERIFICATION.md)

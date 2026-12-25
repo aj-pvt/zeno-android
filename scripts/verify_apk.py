@@ -9,6 +9,8 @@ import subprocess
 import sys
 import zipfile
 
+DEFAULT_PACKAGE = "com.heygemini.wakeword"
+
 
 def aapt2_path() -> str | None:
     configured = shutil.which("aapt2")
@@ -26,8 +28,9 @@ def aapt2_path() -> str | None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("apk", type=Path)
-    parser.add_argument("--package", default=os.environ.get("ZENO_APPLICATION_ID", "com.zeno.assistant"))
+    parser.add_argument("--package", default=os.environ.get("ZENO_APPLICATION_ID", DEFAULT_PACKAGE))
     parser.add_argument("--expected-abi", default=os.environ.get("ZENO_ABI", "arm64-v8a"))
+    parser.add_argument("--minimum-version-code", type=int, default=int(os.environ.get("ZENO_INSTALLED_VERSION_CODE") or "1"))
     parser.add_argument("--allow-no-aapt", action="store_true", help="ZIP-only diagnostics, not a full manifest verification")
     args = parser.parse_args()
     if not args.apk.is_file():
@@ -56,7 +59,7 @@ def main() -> int:
             if entry.compress_type != zipfile.ZIP_STORED:
                 failures.append(f"Model asset must be uncompressed: {entry.filename}")
         print(f"APK: {args.apk} ({args.apk.stat().st_size:,} bytes)")
-        print(f"Native libraries: {len(native)}; ABIs: {', '.join(abis) if abis else 'none (pure Kotlin/Canvas milestone)'}")
+        print(f"Native libraries: {len(native)}; ABIs: {', '.join(abis) if abis else 'none (Kotlin/AGSL; no native model runtime)'}")
         print(f"Model assets: {len(models)}; uncompressed: {all(entry.compress_type == zipfile.ZIP_STORED for entry in models)}")
     aapt = None if args.allow_no_aapt else aapt2_path()
     if aapt:
@@ -65,6 +68,7 @@ def main() -> int:
             failures.append(f"aapt2 failed: {result.stderr.strip()}")
         else:
             package = re.search(r"^package: name='([^']+)'", result.stdout, re.MULTILINE)
+            version = re.search(r"^package: name='[^']+' versionCode='([0-9]+)'", result.stdout, re.MULTILINE)
             target = re.search(r"^sdkVersion:'[^']+'\s*$", result.stdout, re.MULTILINE)
             target_sdk = re.search(r"^targetSdkVersion:'([^']+)'", result.stdout, re.MULTILINE)
             if not package or package.group(1) != args.package:
@@ -73,7 +77,9 @@ def main() -> int:
                 failures.append(f"Manifest targetSdk mismatch: {target_sdk.group(1) if target_sdk else 'missing'} != 34")
             if not target:
                 failures.append("Manifest minSdk missing")
-            print(f"Manifest: package={package.group(1) if package else '?'} targetSdk={target_sdk.group(1) if target_sdk else '?'}")
+            if not version or int(version.group(1)) < args.minimum_version_code:
+                failures.append(f"Manifest versionCode {version.group(1) if version else 'missing'} is below minimum {args.minimum_version_code}")
+            print(f"Manifest: package={package.group(1) if package else '?'} versionCode={version.group(1) if version else '?'} targetSdk={target_sdk.group(1) if target_sdk else '?'}")
     elif args.allow_no_aapt:
         print("aapt2 unavailable; manifest verification skipped by explicit flag", file=sys.stderr)
     else:

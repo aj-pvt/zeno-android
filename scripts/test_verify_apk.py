@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 import zipfile
+import verify_apk
 
 SCRIPT = Path(__file__).with_name("verify_apk.py")
 
@@ -24,6 +25,9 @@ class ApkValidatorTests(unittest.TestCase):
 
     def run_validator(self, *args):
         return subprocess.run([sys.executable, str(SCRIPT), str(self.apk), "--allow-no-aapt", *args], capture_output=True, text=True)
+
+    def test_default_package_is_owner_package(self):
+        self.assertEqual("com.heygemini.wakeword", verify_apk.DEFAULT_PACKAGE)
 
     def test_pure_kotlin_apk_passes(self):
         self.write()
