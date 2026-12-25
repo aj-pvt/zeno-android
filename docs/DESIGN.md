@@ -6,7 +6,7 @@ The approved source is [`zeno-reference.html`](zeno-reference.html), copied byte
 
 - Eight droplets, core index 0; smooth minimum `k=.24`. The shader preserves the reference `map()`, lighting/highlight, Fresnel, under-glow, crystal, surface wobble and needles. The `80`-step march, `t=1.4`, hit threshold `.0025`, march multiplier `.6`, and `t>5` cutoff are unchanged at default quality.
 - AGSL uses top-left coordinates: `R.y-fragCoord.y`. The fake host background and bars are removed. Outside the body the shader returns premultiplied `vec4(AC*halo,halo)` with `halo=.3*gw*exp(-m*11.)`; hit pixels remain opaque.
-- Android's public `RuntimeShader` array setter supports `float[]`; the reference's `vec4 B[8]` data is represented as flat `float B[32]` and reconstructed in the shader. The math and eight-droplet ordering are unchanged.
+- SkSL/AGSL requires constant uniform-array indexing. The reference's `vec4 B[8]` is therefore represented by separate `vec4 B0…B7` uniforms and a `droplet(i)` selector inside the same eight-iteration loop; the math and core ordering are unchanged.
 - The stage is `440dp`. One world unit is `440/2/(1.154*1.2)=158.865dp`; narrow widths uniformly scale the body by `min(1,widthDp/440)`. Words remain `17sp` for readability.
 - `TextureView` plus `HardwareRenderer` renders to a real scaled buffer (`1.00`, `.75`, `.50`). The word overlay is a separate transparent Canvas; it does not render the organism. Android 13/API 33 is required for AGSL; older supported builds show an explicit diagnostics message rather than a fake Canvas replacement.
 

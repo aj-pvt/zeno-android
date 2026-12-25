@@ -88,7 +88,7 @@ class OrganismRenderer {
         private val paint = Paint().apply { this.shader = this@AgslRenderer.shader }
         private val node = RenderNode("Zeno liquid metal")
         private val renderer = HardwareRenderer().apply { setOpaque(false); setName("Zeno liquid metal") }
-        private val droplets = FloatArray(32)
+        private val dropletUniforms = arrayOf("B0", "B1", "B2", "B3", "B4", "B5", "B6", "B7")
         private var surface: Surface? = null
         private var bufferWidth = 0
         private var bufferHeight = 0
@@ -111,11 +111,9 @@ class OrganismRenderer {
         override fun draw(physics: LiquidPhysics, quality: ShaderQuality, frameNanos: Long) {
             for (i in physics.droplets.indices) {
                 val b = physics.droplets[i]
-                val j = i * 4
-                droplets[j] = b.x; droplets[j + 1] = b.y; droplets[j + 2] = b.z; droplets[j + 3] = b.r
+                shader.setFloatUniform(dropletUniforms[i], b.x, b.y, b.z, b.r)
             }
             shader.setFloatUniform("R", bufferWidth.toFloat(), bufferHeight.toFloat())
-            shader.setFloatUniform("B", droplets)
             shader.setFloatUniform("AC", physics.color[0] / 255f, physics.color[1] / 255f, physics.color[2] / 255f)
             shader.setFloatUniform("T", if (physics.reducedMotion) 0f else physics.time)
             shader.setFloatUniform("wob", physics.wob.value)

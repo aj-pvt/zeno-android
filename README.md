@@ -31,7 +31,7 @@ The application ID is enforced as `com.heygemini.wakeword`; debug suffixes and o
 
 ## CI and APK
 
-- `Android` runs on pushes, pull requests and manual dispatch: wrapper validation, Kotlin/Python tests, lint, debug APK build and packaging validation. The artifact is `zeno-debug-apk`.
+- `Android` runs on pushes, pull requests and manual dispatch: wrapper validation, Kotlin/Python tests, Skia RuntimeEffect compilation of the exact AGSL source, lint, debug APK build and packaging validation. The artifact is `zeno-debug-apk`.
 - `Release` is prepared for a persistent original signing key via GitHub secrets. It does not assume that the CI debug signer matches the owner installation.
 - CI/build success is not physical-device verification. 60 FPS, AGSL output, haptics, microphone behavior and enrollment preservation remain UNVERIFIED on the A52s until owner testing.
 

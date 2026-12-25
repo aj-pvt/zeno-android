@@ -1,18 +1,19 @@
 package com.zeno.assistant.core.organism
 
-/** AGSL port of docs/zeno-reference.html. The only data-layout adaptation is flat B[32] (Android's supported float[] uniform). */
+/** AGSL port of docs/zeno-reference.html. Android/SkSL requires constant uniform array indexing, so B0..B7 are separate vec4 uniforms. */
 object LiquidShader {
     const val DEFAULT_MARCH_STEPS = 80
     const val SOURCE = """
 uniform vec2 R;
-uniform float B[32];
+uniform vec4 B0,B1,B2,B3,B4,B5,B6,B7;
 uniform vec3 AC;
 uniform float T,wob,hi,cr,gw,sceneScale;
 uniform int marchSteps;
 float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
-float map(vec3 p){float d=9.;for(int i=0;i<8;i++){int j=i*4;vec4 b=vec4(B[j],B[j+1],B[j+2],B[j+3]);d=smin(d,length(p-b.xyz)-b.w,.24);}
-vec3 q=p-vec3(B[0],B[1],B[2]);
-if(cr>.01){float o=(abs(q.x)+abs(q.y)+abs(q.z)-B[3]*1.6)*.577;d=mix(d,o,clamp(cr,0.,1.));}
+vec4 droplet(int i){if(i==0)return B0;if(i==1)return B1;if(i==2)return B2;if(i==3)return B3;if(i==4)return B4;if(i==5)return B5;if(i==6)return B6;return B7;}
+float map(vec3 p){float d=9.;for(int i=0;i<8;i++){vec4 b=droplet(i);d=smin(d,length(p-b.xyz)-b.w,.24);}
+vec3 q=p-B0.xyz;
+if(cr>.01){float o=(abs(q.x)+abs(q.y)+abs(q.z)-B0.w*1.6)*.577;d=mix(d,o,clamp(cr,0.,1.));}
 d-=wob*sin(7.*q.x+T*6.)*sin(7.*q.y+T*5.)*sin(7.*q.z+T*4.);
 vec3 n=normalize(q+vec3(.0001));
 d-=max(hi,0.)*pow(abs(sin(8.*n.x+T)*sin(8.*n.y)*sin(8.*n.z-T)),.5)*smoothstep(.5,0.,d);return d;}

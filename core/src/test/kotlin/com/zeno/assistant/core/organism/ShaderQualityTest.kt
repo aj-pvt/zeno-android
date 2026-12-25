@@ -12,7 +12,7 @@ class ShaderQualityTest {
         assertTrue(shader.contains(".24")); assertTrue(shader.contains("i<80")); assertTrue(shader.contains("d<.0025")); assertTrue(shader.contains("t+=d*.6"))
         assertTrue(shader.contains("R.y-fragCoord.y")); assertTrue(shader.contains("return vec4(AC*halo,halo)"))
         assertFalse(shader.contains("gl_FragCoord")); assertFalse(shader.contains("fract(")); assertFalse(shader.contains("uniform float L"))
-        assertTrue(shader.contains("uniform float B[32]")); assertTrue(shader.contains("B[3]*1.6"))
+        assertTrue(shader.contains("uniform vec4 B0,B1,B2,B3,B4,B5,B6,B7")); assertTrue(shader.contains("B0.w*1.6"))
     }
 
     @Test fun automaticQualityLowersOnlyAfterSustainedSlowFrames() {

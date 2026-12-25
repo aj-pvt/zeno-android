@@ -42,6 +42,12 @@ jobs:
           printf '%s' "$ZENO_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/zeno-release.jks"
           chmod 600 "$RUNNER_TEMP/zeno-release.jks"
           echo "ZENO_KEYSTORE_FILE=$RUNNER_TEMP/zeno-release.jks" >> "$GITHUB_ENV"
+      - name: Compile AGSL with Skia RuntimeEffect
+        run: |
+          mkdir -p "$RUNNER_TEMP/zeno-sksl"
+          npm pack canvaskit-wasm@0.42.0 --pack-destination "$RUNNER_TEMP/zeno-sksl" --silent
+          tar -xzf "$RUNNER_TEMP/zeno-sksl/canvaskit-wasm-0.42.0.tgz" -C "$RUNNER_TEMP/zeno-sksl" --strip-components=1
+          ZENO_CANVASKIT_PATH="$RUNNER_TEMP/zeno-sksl/bin/full/canvaskit.js" node scripts/check_shader.cjs
       - name: Core and Android unit tests
         run: ./gradlew :core:test :app:testDebugUnitTest
       - name: Android lint

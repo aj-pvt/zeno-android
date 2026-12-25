@@ -29,6 +29,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: APK validator tests
         run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Compile AGSL with Skia RuntimeEffect
+        run: |
+          mkdir -p "$RUNNER_TEMP/zeno-sksl"
+          npm pack canvaskit-wasm@0.42.0 --pack-destination "$RUNNER_TEMP/zeno-sksl" --silent
+          tar -xzf "$RUNNER_TEMP/zeno-sksl/canvaskit-wasm-0.42.0.tgz" -C "$RUNNER_TEMP/zeno-sksl" --strip-components=1
+          ZENO_CANVASKIT_PATH="$RUNNER_TEMP/zeno-sksl/bin/full/canvaskit.js" node scripts/check_shader.cjs
       - name: Core and Android unit tests
         run: ./gradlew :core:test :app:testDebugUnitTest
       - name: Android lint

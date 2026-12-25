@@ -15,6 +15,7 @@
 ## Milestone 1
 
 - **VERIFIED (standalone Kotlin/JUnit):** 32 core tests plus 3 manifest/package tests passed with Kotlin 1.9.24/JUnit 4.13.2; Android API 34 app sources compiled with a temporary R stub. Five Python APK-validator tests passed.
+- **VERIFIED (Skia CPU, not Android):** CanvasKit 0.42.0 compiled the exact AGSL source with 17 uniforms and rendered a 440×440 transparent sample. This caught and fixed SkSL's constant uniform-array indexing restriction; Android device rendering remains UNVERIFIED.
 - **VERIFIED (Python/XML):** APK validator tests and Android XML parsing; CI also runs Android lint and APK assembly/inspection.
 - **UNVERIFIED (needs phone):** AGSL compilation/render output and transparency, 60 FPS target, drag/fling, word motion, full-reply sheet, haptics, microphone behavior, reduced motion, adaptive quality and One UI interaction. No emulator or physical A52s has been used in this turn.
 - **NOT DONE:** overlay/lockscreen, wake-word/voice lock, STT/TTS/LLM, tools, memory and recorder.
@@ -23,7 +24,7 @@
 
 - Milestone 0 commit: `a4d4527` — <https://github.com/aj-pvt/zeno-android/actions/runs/51697053022> — **VERIFIED green** (tests, lint, APK assembly/validation). Debug APK artifact: <https://github.com/aj-pvt/zeno-android/actions/runs/51697053022/artifacts/17814070098> (14-day retention; old Canvas UI, not M1).
 - Historical baseline before the AGSL port: <https://github.com/aj-pvt/zeno-android/actions/runs/51639471977> (green for the old Canvas implementation only; not evidence for M1).
-- The current M1 run and APK artifact link will be recorded after the M1 commit/push.
+- Milestone 1 initial commit `4e1f082`: <https://github.com/aj-pvt/zeno-android/actions/runs/51698117608> — green for Kotlin/lint/APK, before the SkSL uniform-index fix. The follow-up commit adds the Skia compiler check and is the authoritative M1 run.
 
 ## Commands
 
